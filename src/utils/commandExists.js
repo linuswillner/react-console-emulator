@@ -1,8 +1,9 @@
 export default (commands, commandName, matchCaseInsensitive) => {
   /* istanbul ignore next: Covered by interactivity tests */
   if (matchCaseInsensitive) {
+    const lowerCommandName = commandName.toLowerCase()
     for (const command of Object.keys(commands)) {
-      if (new RegExp(`^${commandName}$`, 'gi').test(command)) {
+      if (command.toLowerCase() === lowerCommandName) {
         return {
           exists: true,
           command: command
